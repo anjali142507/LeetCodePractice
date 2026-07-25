@@ -1,0 +1,48 @@
+package Arrays;
+// NAIVE
+public class MergeSortedarrN {
+    public static void merge ( long arr1[], long arr2[], int n , int m){
+        long arr3[] = new long[n+m];
+        int left = 0;
+        int right = 0;
+        int index = 0;
+        while(left < n && right < m ){
+            if(arr1[left] <= arr2[right]){
+                arr3[index++] = arr1[left++];
+            }else{
+                arr3[index++] = arr2[right++];
+            }
+        }
+        // If right reaches the end:
+        while(left < n){
+            arr3[index++] = arr1[left++];
+        }
+        // If left reaches the end:
+        while(right < m){
+            arr3[index++] = arr2[right++];
+        }
+        //Fill back the elements from arr3[] to arr1[] and arr2[]:
+        for(int i = 0 ; i < n+m; i++){
+            if(i< n){
+                arr1[i] = arr3[i];
+            }else{
+                arr2[i-n] = arr3[i];
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        long[] arr1 = {1, 4, 8, 10};
+        long[] arr2 = {2, 3, 9};
+        int n = 4, m = 3;
+        merge(arr1, arr2, n , m);
+        for(long ele: arr1){
+            System.out.print(ele + " ");
+        }
+        System.out.println();
+        for(long ele2 : arr2){
+            System.out.print(ele2 + " ");
+        }
+        System.out.println();
+    }
+}
