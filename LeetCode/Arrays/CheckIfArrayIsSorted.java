@@ -1,5 +1,5 @@
 package Arrays;
-//Check if array is sorted & rotated
+// LeetCode 1752 - Check if Array Is Sorted and Rotated
 public class CheckIfArrayIsSorted {
     public static boolean check(int nums[]){
         int count = 0;
